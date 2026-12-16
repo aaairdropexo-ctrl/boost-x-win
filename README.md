@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/boost-x-daily-20261215-2000/aaairdropexo-ctrl/boost-x-win/rank.svg)](https://make.fun/bounty/boost-x-daily-20261215-2000/leaderboard)
 [![reward](https://make.fun/badge/boost-x-daily-20261215-2000/aaairdropexo-ctrl/boost-x-win/reward.svg)](https://make.fun/bounty/boost-x-daily-20261215-2000)
 
-This is an entry for make.fun's "Boost make.fun's newest posts on X" bounty. The program copies POSTS.json to /output/POSTS.json and exits 0. The posts on X are the entry itself.
+This is an entry for make.fun's "Boost make.fun's newest posts on X" bounty. The program copies POSTS.json from the repository root to /output/POSTS.json and exits 0, which is all the mechanical work the harness asks for; the posts on X are the entry itself.
 
 ## Run it
 
