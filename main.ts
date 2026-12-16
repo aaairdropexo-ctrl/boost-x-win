@@ -1,30 +1,25 @@
-// make.fun boost-posts entry for boost-x-daily-20261215-2000.
-//
-// The program's whole job: copy POSTS.json from the repository root into
-// /output/POSTS.json and exit 0. The posts on X are the entry; the house
-// reads their reposts, quotes and likes from X. Nothing written here is scored.
+// boost-x-win entry program.
+// Copies POSTS.json from the repository root (or MAKEFUN_BOT_DIR) to
+// OUTPUT_DIR/POSTS.json, then exits 0. Nothing this program writes is scored:
+// it only stages the posts file for the bounty harness.
+import { copyFileSync, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
 
-const { copyFileSync, mkdirSync } = require('node:fs') as typeof import('node:fs');
-const { join } = require('node:path') as typeof import('node:path');
+const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot'
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output'
 
-const botDir: string = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const fileName = 'POSTS.json';
-
-function main(): void {
-  try {
-    mkdirSync(outputDir, { recursive: true });
-  } catch (err) {
-    console.error(`entry: cannot create ${outputDir}: ${(err as Error).message}`);
-    process.exit(1);
-  }
-
-  try {
-    copyFileSync(join(botDir, fileName), join(outputDir, fileName));
-  } catch (err) {
-    console.error(`entry: cannot copy ${fileName} from ${botDir}: ${(err as Error).message}`);
-    process.exit(1);
-  }
+try {
+  mkdirSync(OUTPUT_DIR, { recursive: true })
+} catch (err) {
+  console.error('Failed to create output directory:', OUTPUT_DIR, err)
+  process.exit(1)
 }
 
-main();
+try {
+  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'))
+} catch (err) {
+  console.error('Failed to copy POSTS.json:', err)
+  process.exit(1)
+}
+
+process.exit(0)
